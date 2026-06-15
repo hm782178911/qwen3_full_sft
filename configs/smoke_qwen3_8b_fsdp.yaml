@@ -1,0 +1,53 @@
+project:
+  name: qwen3-8b-full-sft-smoke
+  seed: 42
+
+model:
+  model_name_or_path: /home/hzy/models/Qwen3-8B
+  torch_dtype: bfloat16
+  trust_remote_code: true
+  attn_implementation: sdpa
+
+data:
+  dataset_dir: /home/hzy/models/Chinese-Qwen3-235B-2507-Distill-data-110k-SFT
+  train_file: /home/hzy/models/Chinese-Qwen3-235B-2507-Distill-data-110k-SFT/qwen3_235b_2507_distill_110k.jsonl
+  dataset_info_file: /home/hzy/models/Chinese-Qwen3-235B-2507-Distill-data-110k-SFT/dataset_infos.json
+  messages_field: messages
+  max_seq_length: 512
+  preprocessing_num_workers: 2
+  validation_split_ratio: 0.0
+  max_train_samples: 16
+
+training:
+  output_dir: outputs/smoke-qwen3-8b-full-sft
+  overwrite_output_dir: true
+  resume_from_checkpoint:
+  max_steps: 2
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 1.0e-5
+  weight_decay: 0.1
+  warmup_steps: 0
+  lr_scheduler_type: cosine
+  logging_steps: 1
+  save_steps: 2
+  save_total_limit: 1
+  bf16: true
+  tf32: true
+  gradient_checkpointing: false
+  max_grad_norm: 1.0
+  dataloader_num_workers: 1
+  report_to: none
+  remove_unused_columns: false
+
+distributed:
+  backend: fsdp
+  fsdp: full_shard auto_wrap
+  fsdp_config:
+    activation_checkpointing: true
+    backward_prefetch: backward_pre
+    forward_prefetch: false
+    limit_all_gathers: true
+    sync_module_states: true
+    use_orig_params: true
+    transformer_layer_cls_to_wrap: Qwen3DecoderLayer

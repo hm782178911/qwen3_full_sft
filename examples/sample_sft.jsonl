@@ -1,0 +1,3 @@
+{"messages":[{"role":"system","content":"你是一个严谨、简洁的中文助手。"},{"role":"user","content":"什么是全参数微调？"},{"role":"assistant","content":"全参数微调是在训练时更新模型的全部可训练权重。它通常比 LoRA 等参数高效方法需要更多显存和计算资源，但可以让模型在目标数据上获得更充分的分布适配。"}]}
+{"messages":[{"role":"user","content":"FSDP 和 DeepSpeed ZeRO-3 的共同点是什么？"},{"role":"assistant","content":"两者都用于降低大模型训练的单卡显存压力。它们会在多卡之间切分模型参数、梯度或优化器状态，从而让更大的模型或更长的序列能够在有限显存下训练。"}]}
+{"messages":[{"role":"user","content":"为什么训练前要先跑 smoke test？"},{"role":"assistant","content":"smoke test 可以用很少的样本和步数提前验证环境、数据格式、模型加载、分布式通信和 checkpoint 保存是否正常，避免长时间训练开始后才暴露基础问题。"}]}
